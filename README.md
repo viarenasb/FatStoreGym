@@ -3,7 +3,7 @@
 <br />
 <div align="center">
   <a href="https://github.com/viarenasb/FatStoreGym">
-    <img src="images/LogotipoFatsToreGymWhiteFont.png" alt="Logo">
+    <img src="images/LogotipoFatsToreGymWhiteFont.png" alt="Logo"  height="130">
   </a>
 
 <h3 align="center">FatStoreGym</h3>
