@@ -48,7 +48,6 @@
 ### Características principales:
 * Gestión de clientes y suscripciones.
 * Interfaz gráfica estilizada con CSS.
-* [Agrega aquí otras funcionalidades clave de tu app, ej. persistencia de datos, reportes, etc.]
 
 <p align="right">(<a href="#readme-top">volver arriba</a>)</p>
 
