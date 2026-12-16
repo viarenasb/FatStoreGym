@@ -14,9 +14,8 @@ public abstract class Suscripcion implements Entrenable {
     private boolean asignaTrainer;
 
     public Suscripcion(Cliente cliente, LocalDate fechaInicio, LocalDate fechaTermino, boolean asignaTrainer) {
-        this.cliente = cliente;
-        this.fechaInicio = fechaInicio;
-        this.fechaTermino = fechaTermino;
+        setCliente(cliente);
+        setFechas(fechaInicio, fechaTermino);
         this.asignaTrainer = asignaTrainer;
     }
 
@@ -25,8 +24,11 @@ public abstract class Suscripcion implements Entrenable {
     }
 
     public void setCodigo(int codigo) {
-        if (codigo < 0) {
-            throw new IllegalArgumentException("Codigo invalido, no puede ser negativo");
+        if (this.codigo != 0) {
+            throw new IllegalStateException("el codigo no se puede modificar.");
+        }
+        if(codigo < 1){
+            throw new IllegalArgumentException("Codigo fuera de rango debe ser mayor a 0.");
         }
         this.codigo = codigo;
     }
@@ -96,6 +98,14 @@ public abstract class Suscripcion implements Entrenable {
     }
 
     public abstract String getTipoSuscripcion();
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Suscripcion)) return false;
+        Suscripcion otra = (Suscripcion) o;
+        return codigo != 0 && codigo == otra.codigo;
+    }
 
     @Override
     public int hashCode() {

@@ -1,4 +1,4 @@
 package cl.fatstoregym.fatstoregym.dao;
 
-public class FatStoreGymMysqlDAO {
+public class FatStoreGymMysqlDAO implements FatStoreGymDAO{
 }

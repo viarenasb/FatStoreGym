@@ -5,14 +5,14 @@ public enum Estado {
     SUSPENDIDA("Suspendida"),
     FINALIZADA("Finalizada");
 
-    private final String ETIQUETA;
+    private final String etiqueta;
 
     Estado(String etiqueta){
-        this.ETIQUETA = etiqueta;
+        this.etiqueta = etiqueta;
     }
 
     @Override
     public String toString(){
-        return ETIQUETA;
+        return etiqueta;
     }
 }

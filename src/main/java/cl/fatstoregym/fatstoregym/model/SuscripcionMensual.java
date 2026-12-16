@@ -12,7 +12,7 @@ public class SuscripcionMensual extends Suscripcion {
 
     public SuscripcionMensual(Cliente cliente, LocalDate fechaInicio, LocalDate fechaTermino, boolean asignaTrainer, int cantidadSesiones) {
         super(cliente, fechaInicio, fechaTermino, asignaTrainer);
-        this.cantidadSesiones = cantidadSesiones;
+        setCantidadSesiones(cantidadSesiones);
     }
 
     public int getCantidadSesiones(){

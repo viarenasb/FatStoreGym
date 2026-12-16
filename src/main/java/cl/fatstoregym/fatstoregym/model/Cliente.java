@@ -142,9 +142,21 @@ public class Cliente {
          * Una o más letras, seguidas opcionalmente de grupos de "espacio + letras".
          * Acepta tildes, ñ, ü, pero rechaza numeros, simbolos y espacios dobles o al final
          * */
-        if(valor.matches("\\p{L}+( \\p{L}+)*]")){
+        if(!valor.matches("\\p{L}+( \\p{L}+)*")){
             throw new IllegalArgumentException("El " + campo + " solo puede contener letras");
         }
         return valor;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Cliente)) return false;
+        return run.equals(((Cliente) o).run);
+    }
+
+    @Override
+    public int hashCode() {
+        return run.hashCode();
     }
 }
