@@ -1,0 +1,179 @@
+.root {
+    /* Paleta: cambia solo estos valores para ajustar el tema */
+    -verde-oscuro: #1B5E4A;
+    -verde-medio:  #2E7D5E;
+    -verde-claro:  #DCEBE3;
+    -verde-suave:  #F0F6F2;
+    -fondo:        #F3F7F5;
+    -texto:        #1F2D27;
+    -borde:        #D5E2DB;
+    -peligro:      #C0392B;
+
+    /* Colores base de los controles de JavaFX */
+    -fx-accent: -verde-medio;
+    -fx-focus-color: -verde-medio;
+    -fx-faint-focus-color: transparent;
+
+    -fx-font-family: "Segoe UI", "Roboto", "Arial";
+    -fx-font-size: 13px;
+    -fx-background-color: -fondo;
+}
+
+.label { -fx-text-fill: -texto; }
+
+/* ---------- Cabecera ---------- */
+.encabezado {
+    -fx-background-color: linear-gradient(to right, -verde-oscuro, -verde-medio);
+    -fx-padding: 14 24 14 24;
+}
+.logo {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-alignment: center;
+}
+.logo { -fx-text-fill: -verde-oscuro; -fx-font-size: 16px; -fx-font-weight: bold; }
+.encabezado-titulo { -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; }
+.encabezado-sub    { -fx-text-fill: #CDE5DA; -fx-font-size: 12px; }
+
+/* ---------- Tarjetas del formulario ---------- */
+.tarjeta {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: -borde;
+    -fx-border-radius: 14;
+    -fx-padding: 14 16 16 16;
+    -fx-spacing: 10;
+    -fx-effect: dropshadow(gaussian, rgba(27, 94, 74, 0.08), 10, 0, 0, 2);
+}
+.seccion    { -fx-text-fill: -verde-oscuro; -fx-font-size: 14px; -fx-font-weight: bold; }
+.subseccion { -fx-text-fill: -verde-medio;  -fx-font-size: 13px; -fx-font-weight: bold; }
+
+.scroll-pane { -fx-background-color: transparent; }
+.scroll-pane > .viewport { -fx-background-color: transparent; }
+
+/* ---------- Campos ---------- */
+.text-field, .combo-box-base {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -borde;
+    -fx-border-radius: 8;
+}
+.text-field:focused, .combo-box-base:focused {
+    -fx-border-color: -verde-medio;
+}
+/* El campo de texto interno de DatePicker/ComboBox no lleva borde propio */
+.combo-box-base:editable > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.text-field:disabled, .combo-box-base:disabled {
+    -fx-background-color: -verde-suave;
+    -fx-opacity: 0.8;
+}
+.text-field { -fx-prompt-text-fill: #9AAAA2; }
+
+/* ---------- CheckBox ---------- */
+.check-box > .box {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-color: #9DB5A9;
+    -fx-border-radius: 5;
+}
+.check-box:selected > .box {
+    -fx-background-color: -verde-medio;
+    -fx-border-color: -verde-medio;
+}
+.check-box:selected > .box > .mark {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+}
+
+/* ---------- Panel del costo (como el "Panel de jefatura") ---------- */
+.costo-panel {
+    -fx-background-color: linear-gradient(to bottom right, -verde-oscuro, -verde-medio);
+    -fx-background-radius: 14;
+    -fx-padding: 14 18 14 18;
+    -fx-spacing: 2;
+}
+.costo-titulo { -fx-text-fill: #CDE5DA; -fx-font-size: 12px; }
+.costo        { -fx-text-fill: white;   -fx-font-size: 28px; -fx-font-weight: bold; }
+
+/* ---------- Botones ---------- */
+.btn-primario, .btn-secundario, .btn-peligro {
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+.btn-primario {
+    -fx-background-color: -verde-oscuro;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.btn-primario:hover   { -fx-background-color: -verde-medio; }
+.btn-primario:pressed { -fx-background-color: #144A3A; }
+
+.btn-secundario {
+    -fx-background-color: white;
+    -fx-border-color: -verde-medio;
+    -fx-text-fill: -verde-oscuro;
+}
+.btn-secundario:hover { -fx-background-color: -verde-suave; }
+
+.btn-peligro {
+    -fx-background-color: white;
+    -fx-border-color: -peligro;
+    -fx-text-fill: -peligro;
+}
+.btn-peligro:hover { -fx-background-color: #FBEAE8; }
+
+/* ---------- Tabla ---------- */
+.titulo-pagina { -fx-text-fill: -verde-oscuro; -fx-font-size: 18px; -fx-font-weight: bold; }
+
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: -borde;
+    -fx-border-radius: 14;
+}
+.table-view .column-header-background {
+    -fx-background-color: -verde-oscuro;
+    -fx-background-radius: 14 14 0 0;
+}
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-size: 40px;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.table-view .table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #EAF1ED transparent;
+    -fx-cell-size: 38px;
+}
+.table-view .table-row-cell:odd { -fx-background-color: -verde-suave; }
+.table-view .table-row-cell:selected { -fx-background-color: -verde-claro; }
+.table-view .table-row-cell:selected .table-cell { -fx-text-fill: -verde-oscuro; }
+.table-view .table-cell { -fx-alignment: CENTER_LEFT; -fx-padding: 0 8 0 8; }
+
+/* Colores de estado (se usan si agregas el cell factory opcional) */
+.estado-activa     { -fx-text-fill: #1B7F4B; -fx-font-weight: bold; }
+.estado-suspendida { -fx-text-fill: #B7791F; -fx-font-weight: bold; }
+.estado-finalizada { -fx-text-fill: #7A8A83; -fx-font-weight: bold; }
+
+/* ---------- Barra de mensajes ---------- */
+.barra-mensaje {
+    -fx-background-color: white;
+    -fx-border-color: -borde transparent transparent transparent;
+    -fx-padding: 8 24 8 24;
+}
+.mensaje-ok    { -fx-text-fill: -verde-oscuro; -fx-font-weight: bold; }
+.mensaje-error { -fx-text-fill: -peligro;      -fx-font-weight: bold; }

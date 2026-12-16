@@ -27,9 +27,10 @@ public class Cliente {
         }
 
         run = run.trim().replace(".", "").toUpperCase();
+        int guion = run.length() - 2;
 
-        if(!run.matches("\\d{7,8}-[0-9K]")){
-            throw new IllegalArgumentException("Formato invalido. Use 12345678-5");
+        if((guion != 7 && guion != 8) || run.charAt(guion) != '-' || !soloDigitos(run.substring(0, guion)) || !(esDigito(run.charAt(guion + 1)) || run.charAt(guion + 1) == 'K')){
+            throw new IllegalArgumentException("Format invalido. Use 12345678-5");
         }
 
         String[] partes = run.split("-");
@@ -88,10 +89,10 @@ public class Cliente {
             return;
         }
 
-        telefono = telefono.trim().replaceAll("[\\s\\-]", "");
+        telefono = telefono.trim().replace(" ", "").replace("-", "");
 
-        if(!telefono.matches("^9\\d{8}$")){
-            throw new IllegalArgumentException("El telefono debe tener 9 digitos y comenzar con 9 (ej. 912345678)");
+        if(telefono.length() != 9 || telefono.charAt(0) != '9' || !soloDigitos(telefono)){
+            throw new IllegalArgumentException("El telefono debe tener 9 digitos y comenzar con 9");
         }
 
         this.telefono = telefono;
@@ -106,14 +107,16 @@ public class Cliente {
             throw new IllegalArgumentException("El correo no puede estar vacio");
         }
 
+        correo = correo.trim().toLowerCase();
+
         if(correo.length() > 100){
             throw new IllegalArgumentException("El correo no puede superar los 100 caracteres");
         }
 
-        if(!correo.matches("^[A-Za-z0-9._%+\\-]+@[A-Za-z0-9\\-]+(\\.[A-Za-z0-9\\-]+)*\\.[A-Za-z]{2,}$")){
+        if(!correoValido(correo)){
             throw new IllegalArgumentException("El correo no tiene un formato valido (ej. nombre@dominio.cl)");
         }
-        this.correo = correo.trim().toLowerCase();
+        this.correo = correo;
     }
 
     // Validación run
@@ -132,20 +135,68 @@ public class Cliente {
 
     // Validación texto
     private String validarTexto(String valor, String campo){
-        valor = valor.trim().replaceAll("\\s+", " ");
+        valor = valor.trim();
 
         if(valor.length() < 3 || valor.length() > 50){
             throw new IllegalArgumentException("El " + campo + " debe tener enter 3 y 50 caracteres");
         }
 
-        /*
-         * Una o más letras, seguidas opcionalmente de grupos de "espacio + letras".
-         * Acepta tildes, ñ, ü, pero rechaza numeros, simbolos y espacios dobles o al final
-         * */
-        if(!valor.matches("\\p{L}+( \\p{L}+)*")){
-            throw new IllegalArgumentException("El " + campo + " solo puede contener letras");
+        for (char c : valor.toCharArray()){
+            if(!Character.isLetter(c) && c != ' '){
+                throw new IllegalArgumentException("El " + campo + " solo puede contener letras");
+            }
         }
         return valor;
+    }
+
+    private boolean correoValido(String correo){
+        int arroba = correo.indexOf('@');
+        if(arroba < 1 || arroba != correo.lastIndexOf('@')) return false;
+
+        String usuario = correo.substring(0, arroba);
+        String dominio = correo.substring(arroba + 1);
+
+        for(char c : usuario.toCharArray()){
+            if(!esLetraSimple(c) && !esDigito(c) && "._%+-".indexOf(c) == -1) return false;
+        }
+
+        int punto = dominio.lastIndexOf('.');
+        if(punto < 1 || dominio.startsWith(".") || dominio.contains("..")) return false;
+
+        for(char c : dominio.toCharArray()){
+            if(!esLetraSimple(c) && !esDigito(c) && c != '-' && c != '.') return false;
+        }
+
+        String extension = dominio.substring(punto + 1);
+        if(extension.length() < 2) return false;
+
+        for (char c : extension.toCharArray()){
+            if(!esLetraSimple(c)) return false;
+        }
+        return true;
+    }
+
+    private boolean esDigito(char c){
+        return c >= '0' && c <= '9';
+    }
+
+    private boolean esLetraSimple(char c){
+        return (c >= 'a' && c <= 'z' || (c >= 'A' && c <= 'Z'));
+    }
+
+    private boolean soloDigitos(String texto){
+        for (char c : texto.toCharArray()){
+            if(!esDigito(c)) return false;
+        }
+        return true;
+    }
+
+    public int getNumeroRun(){
+        return Integer.parseInt(run.substring(0, run.indexOf('-')));
+    }
+
+    public String getDv(){
+        return run.substring(run.indexOf('-') + 1);
     }
 
     @Override

@@ -26,9 +26,13 @@ public class SuscripcionMensual extends Suscripcion {
         this.cantidadSesiones = cantidadSesiones;
     }
 
+    public static int calcularCosto(int sesiones, boolean conTrainer){
+        return BASE + (sesiones * VALOR_SESION) + (conTrainer ? RECARGO_TRAINER : 0);
+    }
+
     @Override
     protected int calcularCostoBase() {
-        return BASE + cantidadSesiones * VALOR_SESION;
+        return calcularCosto(cantidadSesiones, false);
     }
 
     @Override

@@ -26,7 +26,7 @@ public class MainController {
     // Tabla
     @FXML private TableView<Suscripcion> tablaSuscripciones;
     @FXML private TableColumn<Suscripcion, Number> colCodigo;
-    @FXML private TableColumn<Suscripcion, String> colTipo, colCliente, colFechas, colEstado, colTrainer, colCosto;
+    @FXML private TableColumn<Suscripcion, String> colTipo, colRun, colCliente, colFechas, colEstado, colTrainer, colCosto;
 
     private final ObservableList<Suscripcion> lista = FXCollections.observableArrayList();
     private int contadorTemporal = 0;   // SOLO para pruebas: luego lo reemplaza AUTO_INCREMENT
@@ -46,10 +46,8 @@ public class MainController {
         // Columnas
         colCodigo.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().getCodigo()));
         colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipoSuscripcion()));
-        colCliente.setCellValueFactory(c -> {
-            Cliente cl = c.getValue().getCliente();
-            return new SimpleStringProperty(cl.getNombre() + " " + cl.getApellidoPaterno() + " (" + cl.getRun() + ")");
-        });
+        colRun.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCliente().getRun()));
+        colCliente.setCellValueFactory(c -> {Cliente cl = c.getValue().getCliente(); return new SimpleStringProperty(cl.getNombre() + " " + cl.getApellidoPaterno());});
         colFechas.setCellValueFactory(c ->
                 new SimpleStringProperty(c.getValue().getFechaInicio() + " → " + c.getValue().getFechaTermino()));
         colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado().toString()));
@@ -161,5 +159,15 @@ public class MainController {
         dpFechaTermino.setValue(tipo.equals("Mensual")
                 ? inicio.plusMonths(1)
                 : inicio.plusYears(1));
+    }
+
+
+    private int leerSesionesParaCosto(){
+        try{
+            int n = Integer.parseInt(txtSesiones.getText().trim());
+            return (n >= 1 && n <= 30) ? n : 0;
+        }catch (NumberFormatException e){
+            return 0;
+        }
     }
 }

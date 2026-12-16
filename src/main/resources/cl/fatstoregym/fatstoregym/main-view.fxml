@@ -19,7 +19,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="779.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.fatstoregym.fatstoregym.controller.MainController">
+<BorderPane prefHeight="779.0" prefWidth="1050.0" stylesheets="@styles/styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.fatstoregym.fatstoregym.controller.MainController">
 
     <!-- PANEL IZQUIERDO: FORMULARIO -->
     <left>
@@ -87,9 +87,6 @@
                     <Label text="Tipo" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                     <ComboBox fx:id="cbTipo" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                    <Label text="Código" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                    <TextField fx:id="txtCodigo" editable="false" focusTraversable="false" promptText="Automático" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-
                     <Label text="Fecha inicio" GridPane.columnIndex="0" GridPane.rowIndex="2" />
                     <DatePicker fx:id="dpFechaInicio" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
@@ -133,10 +130,6 @@
 
                 <Separator />
 
-                <Label fx:id="lblCosto" text="Costo estimado: $0">
-                    <font><Font name="System Bold" size="14.0" /></font>
-                </Label>
-
                 <!-- BOTONES -->
                 <HBox spacing="10.0">
                     <padding>
@@ -164,7 +157,8 @@
                 <columns>
                     <TableColumn fx:id="colCodigo" prefWidth="70.0" text="Código" />
                     <TableColumn fx:id="colTipo" prefWidth="90.0" text="Tipo" />
-                    <TableColumn fx:id="colCliente" prefWidth="200.0" text="Cliente (RUN)" />
+                    <TableColumn fx:id="colRun" prefWidth="100.0" text="RUN" />
+                    <TableColumn fx:id="colCliente" prefWidth="200.0" text="Cliente" />
                     <TableColumn fx:id="colFechas" prefWidth="170.0" text="Vigencia" />
                     <TableColumn fx:id="colEstado" prefWidth="90.0" text="Estado" />
                     <TableColumn fx:id="colTrainer" prefWidth="70.0" text="Trainer" />
@@ -179,7 +173,6 @@
             </TableView>
 
             <HBox spacing="8.0">
-                <Button fx:id="btnEditar" onAction="#onEditarClick" text="Editar" />
                 <Button fx:id="btnEliminar" onAction="#onEliminarClick" text="Eliminar" />
             </HBox>
         </VBox>

@@ -21,9 +21,13 @@ public class SuscripcionAnual extends Suscripcion{
         this.accesoZonaSpa = accesoZonaSpa;
     }
 
+    public static int calcularCosto(boolean accesoSpa, boolean conTrainer){
+        return TARIFA_ANUAL + (accesoSpa ? RECARGO_SPA : 0) + (conTrainer ? RECARGO_TRAINER : 0);
+    }
+
     @Override
     protected int calcularCostoBase(){
-        return TARIFA_ANUAL + (accesoZonaSpa ? RECARGO_SPA : 0);
+        return calcularCosto(accesoZonaSpa, false);
     }
 
     @Override
