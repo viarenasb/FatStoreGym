@@ -1,25 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.DatePicker?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<BorderPane prefHeight="779.0" prefWidth="1050.0" stylesheets="@styles/styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.fatstoregym.fatstoregym.controller.MainController">
+<BorderPane prefHeight="779.0" prefWidth="1050.0" stylesheets="@styles/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.fatstoregym.fatstoregym.controller.MainController">
 
     <!-- PANEL IZQUIERDO: FORMULARIO -->
     <left>
@@ -44,22 +30,22 @@
                         <ColumnConstraints hgrow="ALWAYS" />
                     </columnConstraints>
 
-                    <Label text="RUN" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <Label text="RUN*" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                     <TextField fx:id="txtRun" promptText="12345678-5" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                    <Label text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <Label text="Nombre*" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                     <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-                    <Label text="Apellido paterno" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <Label text="Apellido paterno*" GridPane.columnIndex="0" GridPane.rowIndex="2" />
                     <TextField fx:id="txtApePaterno" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
                     <Label text="Apellido materno" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                    <TextField fx:id="txtApeMaterno" promptText="Opcional" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    <TextField fx:id="txtApeMaterno" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
                     <Label text="Teléfono" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                    <TextField fx:id="txtTelefono" promptText="Opcional (912345678)" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                    <TextField fx:id="txtTelefono" promptText="912345678" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
-                    <Label text="Correo" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                    <Label text="Correo*" GridPane.columnIndex="0" GridPane.rowIndex="5" />
                     <TextField fx:id="txtCorreo" promptText="nombre@dominio.cl" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                <rowConstraints>
                   <RowConstraints />
@@ -135,8 +121,8 @@
                     <padding>
                         <Insets top="8.0" />
                     </padding>
-                    <Button fx:id="btnRegistrar" onAction="#onRegistrarClick" prefWidth="140.0" style="-fx-background-color: linear-gradient(to bottom, #bfe0f5, #8ec5e8); -fx-border-color: #7aa7c7; -fx-border-radius: 3; -fx-background-radius: 3;" text="Registrar" />
-                    <Button fx:id="btnCancelarEdicion" onAction="#onCancelarEdicionClick" prefWidth="130.0" text="Cancelar edición" />
+                    <Button fx:id="btnRegistrar" onAction="#onRegistrarClick" prefHeight="17.0" prefWidth="140.0" style="-fx-background-color: linear-gradient(to bottom, #bfe0f5, #8ec5e8); -fx-border-color: #7aa7c7; -fx-border-radius: 3; -fx-background-radius: 3;" text="Registrar" />
+                    <Button fx:id="btnCancelarEdicion" onAction="#onCancelarEdicionClick" prefHeight="29.0" prefWidth="130.0" text="Cancelar edición" />
                 </HBox>
             </VBox>
         </ScrollPane>

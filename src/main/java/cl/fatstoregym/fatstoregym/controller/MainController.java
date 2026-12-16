@@ -1,5 +1,8 @@
 package cl.fatstoregym.fatstoregym.controller;
 
+import cl.fatstoregym.fatstoregym.dao.FatStoreGymDAO;
+import cl.fatstoregym.fatstoregym.dao.FatStoreGymMysqlDAO;
+import cl.fatstoregym.fatstoregym.dao.PersistenciaException;
 import cl.fatstoregym.fatstoregym.model.*;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -11,25 +14,37 @@ import javafx.scene.layout.VBox;
 import java.time.LocalDate;
 
 public class MainController {
+
     // Cliente
-    @FXML private TextField txtRun, txtNombre, txtApePaterno, txtApeMaterno, txtTelefono, txtCorreo;
+    @FXML
+    private TextField txtRun, txtNombre, txtApePaterno, txtApeMaterno, txtTelefono, txtCorreo;
 
     // Suscripción
-    @FXML private ComboBox<String> cbTipo;
-    @FXML private TextField txtCodigo, txtSesiones;
-    @FXML private DatePicker dpFechaInicio, dpFechaTermino;
-    @FXML private ComboBox<Estado> cbEstado;
-    @FXML private CheckBox chkTrainer, chkAccesoSpa;
-    @FXML private VBox boxMensual, boxAnual;
-    @FXML private Label lblCosto, lblMensaje;
+    @FXML
+    private ComboBox<String> cbTipo;
+    @FXML
+    private TextField txtSesiones;
+    @FXML
+    private DatePicker dpFechaInicio, dpFechaTermino;
+    @FXML
+    private ComboBox<Estado> cbEstado;
+    @FXML
+    private CheckBox chkTrainer, chkAccesoSpa;
+    @FXML
+    private VBox boxMensual, boxAnual;
+    @FXML
+    private Label lblMensaje;
 
     // Tabla
-    @FXML private TableView<Suscripcion> tablaSuscripciones;
-    @FXML private TableColumn<Suscripcion, Number> colCodigo;
-    @FXML private TableColumn<Suscripcion, String> colTipo, colRun, colCliente, colFechas, colEstado, colTrainer, colCosto;
+    @FXML
+    private TableView<Suscripcion> tablaSuscripciones;
+    @FXML
+    private TableColumn<Suscripcion, Number> colCodigo;
+    @FXML
+    private TableColumn<Suscripcion, String> colTipo, colRun, colCliente, colFechas, colEstado, colTrainer, colCosto;
 
     private final ObservableList<Suscripcion> lista = FXCollections.observableArrayList();
-    private int contadorTemporal = 0;   // SOLO para pruebas: luego lo reemplaza AUTO_INCREMENT
+    private final FatStoreGymDAO dao = new FatStoreGymMysqlDAO();
 
     @FXML
     public void initialize() {
@@ -47,7 +62,10 @@ public class MainController {
         colCodigo.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().getCodigo()));
         colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipoSuscripcion()));
         colRun.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCliente().getRun()));
-        colCliente.setCellValueFactory(c -> {Cliente cl = c.getValue().getCliente(); return new SimpleStringProperty(cl.getNombre() + " " + cl.getApellidoPaterno());});
+        colCliente.setCellValueFactory(c -> {
+            Cliente cl = c.getValue().getCliente();
+            return new SimpleStringProperty(cl.getNombre() + " " + cl.getApellidoPaterno());
+        });
         colFechas.setCellValueFactory(c ->
                 new SimpleStringProperty(c.getValue().getFechaInicio() + " → " + c.getValue().getFechaTermino()));
         colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado().toString()));
@@ -67,6 +85,8 @@ public class MainController {
             }
         });
         dpFechaInicio.valueProperty().addListener((obs, anterior, nuevo) -> actualizarFechaTermino());
+
+        cargarSuscripciones();
     }
 
     @FXML
@@ -89,7 +109,9 @@ public class MainController {
                         chkTrainer.isSelected(), chkAccesoSpa.isSelected());
             }
 
-            s.setCodigo(++contadorTemporal);   // TEMPORAL: luego lo asigna la base de datos
+            if (!dao.guardar(s)) {
+                throw new IllegalStateException("No se pudo registrar la suscripción.");
+            }
             lista.add(s);
 
             limpiarFormulario();
@@ -118,10 +140,20 @@ public class MainController {
             lblMensaje.setText("Seleccione una suscripción de la tabla.");
             return;
         }
-        lista.remove(seleccionada);
-        lblMensaje.setText("Suscripción " + seleccionada.getCodigo() + " eliminada.");
+
+        try {
+            if (dao.eliminar(seleccionada)) {
+                lista.remove(seleccionada);
+                lblMensaje.setText("Suscripción " + seleccionada.getCodigo() + " eliminada.");
+            } else {
+                lblMensaje.setText("No se encontró la suscripción en la base de datos.");
+            }
+        } catch (PersistenciaException e) {
+            lblMensaje.setText("Error: " + e.getMessage());
+        }
     }
 
+    //Metodos auxiliares
     private int leerSesiones() {
         try {
             return Integer.parseInt(txtSesiones.getText().trim());
@@ -144,7 +176,6 @@ public class MainController {
         chkTrainer.setSelected(false);
         chkAccesoSpa.setSelected(false);
         cbEstado.setValue(Estado.ACTIVA);
-        lblCosto.setText("Costo estimado: $0");
     }
 
     private void actualizarFechaTermino() {
@@ -161,13 +192,11 @@ public class MainController {
                 : inicio.plusYears(1));
     }
 
-
-    private int leerSesionesParaCosto(){
+    private void cargarSuscripciones() {
         try{
-            int n = Integer.parseInt(txtSesiones.getText().trim());
-            return (n >= 1 && n <= 30) ? n : 0;
-        }catch (NumberFormatException e){
-            return 0;
+            lista.setAll(dao.obtenerSuscripciones());
+        } catch (PersistenciaException e) {
+            lblMensaje.setText("ERROR: " +  e.getMessage());
         }
     }
 }

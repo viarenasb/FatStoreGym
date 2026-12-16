@@ -27,6 +27,7 @@ public class Cliente {
         }
 
         run = run.trim().replace(".", "").toUpperCase();
+
         int guion = run.length() - 2;
 
         if((guion != 7 && guion != 8) || run.charAt(guion) != '-' || !soloDigitos(run.substring(0, guion)) || !(esDigito(run.charAt(guion + 1)) || run.charAt(guion + 1) == 'K')){

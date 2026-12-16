@@ -43,9 +43,6 @@
 </details>
 
 ## Acerca del Proyecto
-
-[![Captura del Proyecto][product-screenshot]](https://github.com/viarenasb/FatStoreGym)
-
 **FatStoreGym** es una aplicación diseñada para optimizar la administración de un gimnasio, permitiendo gestionar de forma centralizada [socios/clientes, membresías, planes de entrenamiento, control de asistencia y ventas].
 
 ### Características principales:
